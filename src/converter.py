@@ -52,8 +52,6 @@ def get_available_currencies(rates: dict) -> list:
     """
     return sorted(rates.keys())
 
-# Завантажуємо курси один раз при імпорті модуля
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 rates_path = os.path.join(BASE_DIR, "rates.json")
 _rates = load_rates(rates_path)

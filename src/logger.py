@@ -14,7 +14,6 @@ def save_to_journal(amount: float,
     entry = f"[{timestamp}]  {amount} {from_cur} -> {result} {to_cur}\n"
 
     try:
-        # Используем полный путь
         with open(path, "a", encoding="utf-8") as f:
             f.write(entry)
     except OSError:
