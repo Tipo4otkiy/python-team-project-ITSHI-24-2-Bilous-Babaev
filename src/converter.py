@@ -1,7 +1,7 @@
 import json
+import os
 
-
-def load_rates(path: str = "data/rates.json") -> dict:
+def load_rates(path: str = "rates.json") -> dict:
     """
     Завантажує курси валют з JSON-файлу.
     path: шлях до файлу з курсами
@@ -53,7 +53,10 @@ def get_available_currencies(rates: dict) -> list:
     return sorted(rates.keys())
 
 # Завантажуємо курси один раз при імпорті модуля
-_rates = load_rates("data/rates.json")
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+rates_path = os.path.join(BASE_DIR, "rates.json")
+_rates = load_rates(rates_path)
 
 
 def convert_currency(amount: float, from_cur: str, to_cur: str) -> float:

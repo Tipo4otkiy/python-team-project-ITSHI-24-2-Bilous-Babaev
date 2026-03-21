@@ -1,9 +1,12 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 try:
     from converter import convert_currency, get_currency_list
-    from logger import view_history
+    from logger import view_history, save_to_journal  # <--- Добавили сюда
 except ImportError:
     def get_currency_list(): return ["Error"]
     def convert_currency(a, f, t): return 0.0
@@ -47,7 +50,9 @@ class CurrencyApp:
             val = float(self.amount_entry.get())
             f, t = self.from_curr.get(), self.to_curr.get()
             res = convert_currency(val, f, t)
+            save_to_journal(val, f, t, res)
             self.result_label.config(text=f"{val} {f} = {res:.2f} {t}")
+            self.refresh()
         except ValueError:
             messagebox.showerror("Error", "Enter a number")
 
